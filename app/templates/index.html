@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organizador de Filmes</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <div>
+        <h1>Organizador de Filmes</h1>
+        <p class="subtitle">Seu catálogo pessoal de cinema com notas de 0 a 100.</p>
+      </div>
+      <span id="movie-count" class="count-badge">0 filmes</span>
+    </header>
+
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title" class="section-title">Cadastrar filme</h2>
+      <form id="movie-form" class="movie-form" novalidate>
+        <div class="field field-title">
+          <label for="title-input">Título do filme</label>
+          <input
+            id="title-input"
+            name="title"
+            type="text"
+            maxlength="120"
+            autocomplete="off"
+            placeholder="Ex.: Cidade de Deus"
+            required
+          />
+        </div>
+
+        <div class="field field-rating">
+          <label for="rating-input">Nota (0 a 100)</label>
+          <input
+            id="rating-input"
+            name="rating"
+            type="number"
+            min="0"
+            max="100"
+            step="0.1"
+            placeholder="Ex.: 92.5"
+            required
+          />
+        </div>
+
+        <div class="field-action">
+          <button id="submit-button" type="submit" class="btn btn-primary">
+            Adicionar filme
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <div id="feedback" class="feedback hidden" role="status" aria-live="polite"></div>
+
+    <section class="card" aria-labelledby="list-title">
+      <div class="list-header">
+        <h2 id="list-title" class="section-title">Filmes salvos</h2>
+      </div>
+      <p id="empty-state" class="empty-state">
+        Nenhum filme cadastrado ainda. Adicione o primeiro acima.
+      </p>
+      <ul id="movie-list" class="movie-list"></ul>
+    </section>
+  </main>
+</body>
+</html>
